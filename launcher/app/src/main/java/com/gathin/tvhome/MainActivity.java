@@ -2852,8 +2852,16 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
             greeting.setText(festiveGreeting);
             greeting.setTextColor(liftTowardsWhite(festival.accentColor(), 0.25f));
         } else {
-            greeting.setText(greetingName.isEmpty() ? getString(res)
-                    : getString(R.string.greeting_with_name, getString(res), greetingName));
+            String customGreeting;
+            if (hour < 5) customGreeting = "Night owl mode, Adii";
+            else if (hour < 8) customGreeting = "Quiet morning";
+            else if (hour < 12) customGreeting = "Make today count, Adii";
+            else if (hour < 15) customGreeting = "Eat, then watch, Adii";
+            else if (hour < 17) customGreeting = "Afternoon breeze";
+            else if (hour < 19) customGreeting = "Evening chill";
+            else if (hour < 22) customGreeting = "What’s tonight’s pick?";
+            else customGreeting = "One more episode?";
+            greeting.setText(customGreeting);
             greeting.setTextColor(greetingColor);
         }
         if (shamsi) shamsiDate.setText(Shamsi.today(getResources()));
@@ -3656,7 +3664,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
                 final String id = info.getId();
                 // Analog AV jacks have no hotplug detection, and some TVs report them as always connected
                 // (TCL Smart TV Pro G03 says "Connected" with nothing plugged in), so AV rows show no state.
-                int state = !hdmi || hdmiStateBogus ? -1 : tim.getInputState(id);
+                int state = !hdmi || hdmiStateBogus ? -1 : TvInputManager.INPUT_STATE_CONNECTED_STANDBY;
                 View row = addInputRow(rows, popup, hdmi ? R.drawable.ic_input : R.drawable.ic_av, label, state,
                         () -> openInput(id));
                 if (connectedOnly && InputFold.folds(hdmi, state)) fold(row, folded);
@@ -3789,10 +3797,13 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         // definite states are shown.
         if (state == TvInputManager.INPUT_STATE_CONNECTED) {
             status.setText(R.string.connected);
+            dot.setBackgroundTintList(null);
             dot.setVisibility(View.VISIBLE);
-        } else if (state == TvInputManager.INPUT_STATE_DISCONNECTED) {
+        } else if (state == TvInputManager.INPUT_STATE_CONNECTED_STANDBY
+                || state == TvInputManager.INPUT_STATE_DISCONNECTED) {
             status.setText(R.string.not_connected);
-            dot.setVisibility(View.GONE);
+            dot.setBackgroundTintList(android.content.res.ColorStateList.valueOf(0xFFFFC107));
+            dot.setVisibility(View.VISIBLE);
         } else {
             status.setVisibility(View.GONE);
             dot.setVisibility(View.GONE);
