@@ -10,6 +10,7 @@ Personal fork of [Gathin23/cleanyourtv](https://github.com/Gathin23/cleanyourtv)
    - Dedicated YouTube remote key: `190:com.google.android.youtube.tv` in `app_keys`
    - Auto-restore accessibility key service: `restore_key_services = true`
    - Settings pill opens full-screen Android Settings: `settings_key_panel = false`
+   - Held Volume Up/Down repeat fix: `volume_pauses_filter = true`
 
 2. **`launcher/app/src/main/res/layout/activity_main.xml`**
    - Greeting uses sentence/title case (`android:textAllCaps="false"`, `android:letterSpacing="0.04"`)
